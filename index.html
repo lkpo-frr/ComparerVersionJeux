@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>VersionCompare - Trouvez la meilleure version de vos jeux préférés</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Barre de navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">
+            <h1>🎮 VersionCompare</h1>
+            <p>Trouvez la meilleure version de vos jeux préférés</p>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Accueil</a>
+            <a href="#" class="nav-link" data-page="about"><i class="fas fa-info-circle"></i> À propos</a>
+            <div class="nav-user">
+                <a href="#" class="nav-link" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Connexion</a>
+                <a href="#" class="nav-link" id="registerBtn"><i class="fas fa-user-plus"></i> Inscription</a>
+                <a href="#" class="nav-link" id="logoutBtn" style="display: none;"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+                <span id="userNameDisplay" class="user-name"></span>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Contenu principal -->
+<main id="mainContent">
+    <!-- Page Accueil -->
+    <div id="homePage" class="page active">
+        <div class="search">
+            <input type="text" id="searchInput" placeholder="Rechercher un jeu ou une plateforme...">
+        </div>
+
+        <section class="stats">
+            <div class="stat">
+                <h2 id="gameCount">3</h2>
+                <p>Jeux répertoriés</p>
+            </div>
+            <div class="stat">
+                <h2 id="versionCount">19</h2>
+                <p>Versions comparées</p>
+            </div>
+            <div class="stat">
+                <h2 id="avgScore">8.8/10</h2>
+                <p>Note moyenne</p>
+            </div>
+        </section>
+
+        <section class="filters">
+            <button class="filter active" data-filter="all">Tous les jeux</button>
+            <button class="filter" data-filter="recent">Récemment mis à jour</button>
+            <button id="addGameBtn" class="add-game-btn"><i class="fas fa-plus"></i> Ajouter un Jeu</button>
+        </section>
+
+        <section id="gamesContainer" class="games"></section>
+    </div>
+
+    <!-- Page À propos -->
+    <div id="aboutPage" class="page">
+        <div class="about-container">
+            <h1><i class="fas fa-info-circle"></i> À propos de VersionCompare</h1>
+            
+            <div class="about-section">
+                <h2>Notre Mission</h2>
+                <p>VersionCompare est une plateforme dédiée aux joueurs qui souhaitent choisir la meilleure version de leurs jeux préférés. Nous comparons chaque version indépendamment du jeu lui-même, avec des critères précis et objectifs.</p>
+            </div>
+            
+            <div class="about-section">
+                <h2>Comment ça marche ?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-star"></i>
+                        <h3>Notation Indépendante</h3>
+                        <p>Chaque version a sa propre note, pas seulement le jeu global</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Scores par Catégorie</h3>
+                        <p>Graphismes, audio, performance - comparez en détail</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-balance-scale"></i>
+                        <h3>Différences Précises</h3>
+                        <p>Améliorations, dégradations, changements - tout est listé</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Communauté Active</h3>
+                        <p>Ajoutez vos jeux et versions pour enrichir la base</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="about-section">
+                <h2>Statistiques</h2>
+                <div class="stats-about">
+                    <div class="stat-about">
+                        <span class="stat-number" id="aboutGameCount">3</span>
+                        <span class="stat-label">Jeux répertoriés</span>
+                    </div>
+                    <div class="stat-about">
+                        <span class="stat-number" id="aboutVersionCount">19</span>
+                        <span class="stat-label">Versions comparées</span>
+                    </div>
+                    <div class="stat-about">
+                        <span class="stat-number" id="aboutAvgScore">8.8</span>
+                        <span class="stat-label">Note moyenne /10</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <div class="footer-logo">
+                <h2>🎮 VersionCompare</h2>
+                <p>Trouvez la meilleure version de vos jeux préférés</p>
+            </div>
+            <div class="footer-description">
+                <p>VersionCompare est la référence pour comparer les différentes versions de vos jeux vidéo préférés. Notes détaillées, scores par catégorie et différences précises.</p>
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <h3><i class="fas fa-link"></i> Liens Rapides</h3>
+            <ul class="footer-links">
+                <li><a href="#" data-page="home"><i class="fas fa-home"></i> Accueil</a></li>
+                <li><a href="#" data-page="about"><i class="fas fa-info-circle"></i> À propos</a></li>
+                <li><a href="#" id="footerAddGame"><i class="fas fa-plus-circle"></i> Ajouter un jeu</a></li>
+                <li><a href="#" id="footerLogin"><i class="fas fa-sign-in-alt"></i> Connexion</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3><i class="fas fa-envelope"></i> Nous Contacter</h3>
+            <ul class="footer-contact">
+                <li><i class="fas fa-envelope"></i> contact@versioncompare.com</li>
+                <li><i class="fas fa-phone"></i> +33 1 23 45 67 89</li>
+                <li><i class="fas fa-map-marker-alt"></i> Paris, France</li>
+                <li><i class="fas fa-clock"></i> Lun - Ven: 9h - 18h</li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3><i class="fas fa-share-alt"></i> Suivez-nous</h3>
+            <div class="social-links">
+                <a href="https://facebook.com" target="_blank" class="social-link facebook">
+                    <i class="fab fa-facebook-f"></i>
+                    <span>Facebook</span>
+                </a>
+                <a href="https://twitter.com" target="_blank" class="social-link twitter">
+                    <i class="fab fa-twitter"></i>
+                    <span>Twitter (X)</span>
+                </a>
+                <a href="https://youtube.com" target="_blank" class="social-link youtube">
+                    <i class="fab fa-youtube"></i>
+                    <span>YouTube</span>
+                </a>
+                <a href="https://instagram.com" target="_blank" class="social-link instagram">
+                    <i class="fab fa-instagram"></i>
+                    <span>Instagram</span>
+                </a>
+                <a href="https://discord.gg" target="_blank" class="social-link discord">
+                    <i class="fab fa-discord"></i>
+                    <span>Discord</span>
+                </a>
+                <a href="https://github.com" target="_blank" class="social-link github">
+                    <i class="fab fa-github"></i>
+                    <span>GitHub</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="footer-bottom-content">
+            <p>&copy; 2024 VersionCompare. Tous droits réservés.</p>
+            <div class="footer-legal">
+                <a href="#">Mentions légales</a>
+                <a href="#">Politique de confidentialité</a>
+                <a href="#">CGU</a>
+                <a href="#">Cookies</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Modals (connexion, inscription, etc.) -->
+<div id="loginModal" class="modal">
+    <div class="modal-content modal-small">
+        <span class="close-modal close-login">&times;</span>
+        <h2><i class="fas fa-sign-in-alt"></i> Connexion</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Nom d'utilisateur ou Email</label>
+                <input type="text" id="loginUsername" required placeholder="Entrez votre pseudo ou email">
+            </div>
+            <div class="form-group">
+                <label>Mot de passe</label>
+                <input type="password" id="loginPassword" required placeholder="Entrez votre mot de passe">
+            </div>
+            <button type="submit" class="submit-btn">Se connecter</button>
+        </form>
+        <p class="modal-footer">Pas encore de compte ? <a href="#" id="switchToRegister">S'inscrire</a></p>
+    </div>
+</div>
+
+<div id="registerModal" class="modal">
+    <div class="modal-content modal-small">
+        <span class="close-modal close-register">&times;</span>
+        <h2><i class="fas fa-user-plus"></i> Inscription</h2>
+        <form id="registerForm">
+            <div class="form-group">
+                <label>Nom d'utilisateur *</label>
+                <input type="text" id="regUsername" required placeholder="Choisissez un pseudo">
+            </div>
+            <div class="form-group">
+                <label>Email *</label>
+                <input type="email" id="regEmail" required placeholder="votre@email.com">
+            </div>
+            <div class="form-group">
+                <label>Mot de passe *</label>
+                <input type="password" id="regPassword" required placeholder="Minimum 6 caractères">
+            </div>
+            <div class="form-group">
+                <label>Confirmer le mot de passe *</label>
+                <input type="password" id="regConfirmPassword" required placeholder="Retapez votre mot de passe">
+            </div>
+            <button type="submit" class="submit-btn">S'inscrire</button>
+        </form>
+        <p class="modal-footer">Déjà un compte ? <a href="#" id="switchToLogin">Se connecter</a></p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

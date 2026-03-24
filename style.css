@@ -1,0 +1,1106 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f5f6fa;
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    background: white;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo h1 {
+    margin: 0;
+    color: #0f172a;
+}
+
+.header p {
+    color: gray;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    background: #0f172a;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+button:hover {
+    background: #1e293b;
+    transform: translateY(-2px);
+}
+
+.search {
+    padding: 20px 0;
+}
+
+.search input {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.stats {
+    display: flex;
+    gap: 20px;
+    padding: 0 0 20px 0;
+}
+
+.stat {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    flex: 1;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.stat h2 {
+    margin: 0;
+    font-size: 32px;
+    color: #0f172a;
+}
+
+.stat p {
+    margin: 10px 0 0;
+    color: gray;
+}
+
+.filters {
+    padding: 20px 0;
+}
+
+.filters button {
+    background: #e5e7eb;
+    color: black;
+    margin-right: 10px;
+}
+
+.filters button.active {
+    background: #0f172a;
+    color: white;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.game-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.game-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.game-info {
+    padding: 15px;
+}
+
+.game-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0 0 5px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.game-year {
+    color: gray;
+    font-weight: normal;
+}
+
+.game-desc {
+    color: #666;
+    font-size: 13px;
+    margin: 10px 0;
+    line-height: 1.4;
+}
+
+.game-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+}
+
+.game-score {
+    color: #f59e0b;
+    font-weight: bold;
+}
+
+.game-versions {
+    color: gray;
+    font-size: 13px;
+}
+
+.platform-badge {
+    display: inline-block;
+    background: #eef2ff;
+    color: #1e3a8a;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    margin-right: 5px;
+    margin-top: 5px;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 50px auto;
+    padding: 25px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.modal-large {
+    max-width: 700px;
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #999;
+}
+
+.close-modal:hover {
+    color: #000;
+}
+
+/* Formulaire */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.form-group input[type="range"] {
+    width: 80%;
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.scores-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Version Card */
+.version-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    border: 1px solid #e9ecef;
+}
+
+.version-card:hover {
+    background: #e9ecef;
+}
+
+.version-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.version-platform {
+    font-weight: bold;
+}
+
+.version-year {
+    color: gray;
+    font-size: 12px;
+}
+
+.version-score {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.score-number {
+    font-weight: bold;
+    color: #f59e0b;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 6px;
+    background: #e9ecef;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #f59e0b;
+    width: 0%;
+}
+
+.original-badge {
+    background: #d4edda;
+    color: #155724;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 10px;
+}
+
+/* Detail Section */
+.detail-section {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.scores-detail {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    text-align: center;
+}
+
+.score-item {
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.score-label {
+    font-size: 12px;
+    color: gray;
+    margin-bottom: 5px;
+}
+
+.score-value {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.strengths-list, .weaknesses-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.strengths-list li {
+    color: #28a745;
+    padding: 5px 0;
+}
+
+.weaknesses-list li {
+    color: #dc3545;
+    padding: 5px 0;
+}
+
+/* Toast */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #28a745;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    z-index: 2000;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .stats {
+        flex-direction: column;
+    }
+    
+    .games {
+        grid-template-columns: 1fr;
+    }
+    
+    .scores-group {
+        grid-template-columns: 1fr;
+    }
+    
+    .header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+}
+/* Barre de navigation */
+.navbar {
+    background: #0f172a;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.nav-logo h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.nav-logo p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-link:hover {
+    background: #1e293b;
+}
+
+.nav-link.active {
+    background: #3b82f6;
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-left: 1px solid #334155;
+    padding-left: 20px;
+    margin-left: 10px;
+}
+
+.user-name {
+    color: #3b82f6;
+    font-weight: bold;
+}
+
+/* Pages */
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Page À propos */
+.about-container {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    margin: 20px 0;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.about-container h1 {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #0f172a;
+}
+
+.about-section {
+    margin-bottom: 40px;
+}
+
+.about-section h2 {
+    color: #0f172a;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #3b82f6;
+    display: inline-block;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.feature-card {
+    background: #f8fafc;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-card i {
+    font-size: 40px;
+    color: #3b82f6;
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    margin: 10px 0;
+    color: #0f172a;
+}
+
+.feature-card p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.stats-about {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.stat-about {
+    text-align: center;
+    background: #f1f5f9;
+    padding: 20px 40px;
+    border-radius: 15px;
+    min-width: 150px;
+}
+
+.stat-number {
+    display: block;
+    font-size: 36px;
+    font-weight: bold;
+    color: #3b82f6;
+}
+
+.stat-label {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Bouton Ajouter Jeu */
+.add-game-btn {
+    background: #10b981;
+    margin-left: auto;
+}
+
+.add-game-btn:hover {
+    background: #059669;
+}
+
+/* Modal petit */
+.modal-small {
+    max-width: 450px;
+}
+
+.modal-footer {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.modal-footer a {
+    color: #3b82f6;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Amélioration des filtres */
+.filters {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .nav-links {
+        justify-content: center;
+    }
+    
+    .nav-user {
+        border-left: none;
+        padding-left: 0;
+        margin-left: 0;
+        border-top: 1px solid #334155;
+        padding-top: 15px;
+        margin-top: 5px;
+    }
+    
+    .about-container {
+        padding: 20px;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .filters {
+        justify-content: center;
+    }
+    
+    .add-game-btn {
+        margin-left: 0;
+    }
+}
+
+/* ==================== FOOTER ==================== */
+.footer {
+    background: #0f172a;
+    color: #e2e8f0;
+    margin-top: 50px;
+    border-radius: 20px 20px 0 0;
+    overflow: hidden;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    padding: 50px 40px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.footer-section h3 {
+    color: white;
+    font-size: 18px;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer-section h3:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: #3b82f6;
+    border-radius: 2px;
+}
+
+.footer-logo h2 {
+    color: white;
+    margin: 0 0 10px 0;
+    font-size: 24px;
+}
+
+.footer-logo p {
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 0;
+}
+
+.footer-description {
+    margin-top: 15px;
+    line-height: 1.6;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.footer-links, .footer-contact {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li, .footer-contact li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-links a:hover {
+    color: #3b82f6;
+    transform: translateX(5px);
+}
+
+.footer-contact li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.footer-contact i {
+    width: 20px;
+    color: #3b82f6;
+}
+
+/* Réseaux sociaux */
+.social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 15px;
+    background: #1e293b;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+
+.social-link i {
+    width: 24px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.social-link:hover {
+    transform: translateX(5px);
+}
+
+.social-link.facebook:hover {
+    background: #1877f2;
+}
+
+.social-link.twitter:hover {
+    background: #000000;
+}
+
+.social-link.youtube:hover {
+    background: #ff0000;
+}
+
+.social-link.instagram:hover {
+    background: #e4405f;
+}
+
+.social-link.discord:hover {
+    background: #5865f2;
+}
+
+.social-link.github:hover {
+    background: #333;
+}
+
+/* Footer bottom */
+.footer-bottom {
+    border-top: 1px solid #1e293b;
+    padding: 20px 40px;
+    background: #0a0f1a;
+}
+
+.footer-bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.footer-legal {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-legal a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.footer-legal a:hover {
+    color: #3b82f6;
+}
+
+/* Responsive footer */
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 40px 25px;
+    }
+    
+    .footer-bottom-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .footer-legal {
+        justify-content: center;
+    }
+    
+    .social-link {
+        justify-content: center;
+    }
+}
+
+/* Animation pour le footer */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.footer {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Style pour l'en-tête des modals avec bouton retour */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.modal-back-btn {
+    background: #64748b;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.modal-back-btn:hover {
+    background: #475569;
+    transform: translateX(-2px);
+}
+
+.close-modal {
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #94a3b8;
+    transition: color 0.3s;
+    line-height: 1;
+}
+
+.close-modal:hover {
+    color: #ef4444;
+}
+/* Style pour l'en-tête des modals */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.close-modal {
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #94a3b8;
+    transition: color 0.3s;
+    line-height: 1;
+    position: absolute;
+    right: 20px;
+    top: 15px;
+}
+
+.close-modal:hover {
+    color: #ef4444;
+}
+
+/* Boutons en bas du modal */
+.modal-footer-buttons {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.modal-back-btn {
+    background: #64748b;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+}
+
+.modal-back-btn:hover {
+    background: #475569;
+    transform: translateX(-3px);
+}
+
+/* Bouton Ajouter Version */
+.add-version-btn {
+    background: #0f172a;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.add-version-btn:hover {
+    background: #1e293b;
+    transform: translateY(-2px);
+}
+
+/* Ajustement de la position de la croix dans le modal */
+.modal-content {
+    position: relative;
+}
+
+/* Version card styles */
+.version-card {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.version-card:hover {
+    background: #f1f5f9;
+    transform: translateX(5px);
+}
+
+.version-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.version-platform {
+    font-weight: bold;
+    font-size: 16px;
+    color: #0f172a;
+}
+
+.version-year {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.version-score {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.score-number {
+    font-weight: bold;
+    color: #f59e0b;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    width: 0%;
+    border-radius: 3px;
+}
+
+.original-badge {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: bold;
+}
+/* Style pour l'en-tête avec icône de plateforme */
+.platform-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.platform-header i {
+    font-size: 28px;
+}
+
+.version-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.version-title i {
+    font-size: 14px;
+}
